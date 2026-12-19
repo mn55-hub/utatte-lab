@@ -36,6 +36,14 @@ h3{font-size:21px;font-weight:900;margin:30px 0 12px}
 .bt a{flex:1 1 92px;display:grid;place-items:center;min-height:44px;padding:4px 8px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
 .bt a:first-child,.big.y{background:var(--yel);color:#4a2c22;border-color:#5d3a2e}
 a.th:hover,.bt a:hover,.big:hover,nav a:hover{filter:brightness(.96)}
+.gw{padding-bottom:0}
+.game{position:relative;display:flex;align-items:center;overflow:hidden;min-height:300px;border-radius:24px;border:3px solid #ffd43b;color:#fff;text-decoration:none;background:linear-gradient(90deg,#12143ff2 30%,#12143f66),url(img/g_sora.webp) center/cover #12143f}
+.gt{position:relative;z-index:1;padding:28px clamp(20px,4vw,48px);line-height:1.5}.gt small{display:block;font-size:17px;font-weight:700;color:#ffd43b}
+.gt strong{display:block;font-size:clamp(33px,5.4vw,54px);font-weight:900;line-height:1.25;white-space:nowrap}.gt>span{display:block;margin-top:6px;font-size:16px;font-weight:700}
+.gt b{display:inline-flex;align-items:center;gap:14px;min-height:52px;margin-top:16px;padding:6px 26px;border-radius:26px;background:#ffd43b;color:#2b1d4f;font-size:19px;font-weight:900}
+.gt b::after{content:'';width:10px;height:10px;border:solid #2b1d4f;border-width:3px 3px 0 0;transform:rotate(45deg)}
+.gp{position:absolute;right:clamp(12px,4vw,56px);bottom:0;display:flex;align-items:flex-end}.gp img{width:clamp(130px,19vw,220px)}.gp img+img{width:clamp(110px,16vw,185px);margin-left:-18px}
+.game:hover{filter:brightness(1.07)}
 .lulu{background:var(--lulu)}
 .duo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 .big small{display:block;font-weight:500;font-size:14px;line-height:1.4}
@@ -47,6 +55,7 @@ footer{font-size:14px;background:var(--mint)}footer .sns{display:flex;flex-wrap:
 footer .sns a{display:grid;place-items:center;min-height:44px;padding:4px 20px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:16px;text-decoration:none}
 footer p+p{margin-top:8px}
 @media(max-width:640px){
+.gw{padding-top:20px}.game{min-height:0;background-image:linear-gradient(#12143fd9,#12143f80),url(img/g_sora.webp)}.gt{padding:16px 18px 18px}.gp{right:4px;bottom:0}.gp img{width:92px}.gp img+img{display:none}.gt b{font-size:17px;padding:6px 20px;min-height:48px;margin-top:12px}
 header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header img{width:46%;grid-row:1}nav{max-width:none;text-align:left}
 .songs{grid-template-columns:minmax(0,1fr);gap:16px}.songs li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:12px;align-items:center}
 .songs b{margin:0 0 6px;font-size:16px}.bt{gap:6px}.bt a{flex-basis:70px;font-size:14px;padding:4px}
@@ -61,11 +70,13 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 <img src="img/icon.webp" width="320" height="320" alt="分子が音符になった絵">
 </div></header>
 <main>
+<div class="band gw"><a class="game in" href="https://game.utatte-lab.com/">
+<span class="gt"><small>中学生の学習ゲーム</small><strong>入試の星めぐり</strong><span>国・数・英・理・社を、少しずつ。<br>登録なし・無料で遊べます</span><b>ゲームを はじめる</b></span>
+<span class="gp"><img src="img/g_tabi.webp" width="332" height="360" alt=""><img src="img/g_inu.webp" width="318" height="300" alt=""></span>
+</a></div>
 <section class="band" id="chuko"><div class="in">
 <h2>中学生・高校生</h2><p>歌を聞いたら、無料のプリントで確かめよう。こたえつきです。</p>
 <div id="list"></div>
-<h3>学習ゲーム</h3>
-<a class="big y" href="https://game.utatte-lab.com/"><span>入試の星めぐり<small>中学5教科を、1日10問ずつ。登録なし・無料で遊べます</small></span></a>
 </div></section>
 <section class="band lulu" id="lulu"><div class="in">
 <h2>ルルちゃんと おぼえよう</h2><p>ひらがな・カタカナを、歌と絵と、かく練習で。</p>
