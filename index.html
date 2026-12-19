@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>うたって覚えるラボ</title>
-<meta name="description" content="歌で覚えて、書いて確かめる。中学の地理・公民、高校の化学、ひらがな・カタカナの歌と、無料のプリントをまとめたページです。">
+<meta name="description" content="歌で覚えて、書いて確かめる。中学の地理・歴史・公民・理科、高校の化学、ひらがな・カタカナの歌と、無料のプリントをまとめたページです。">
 <link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/icon.png">
 <meta property="og:title" content="うたって覚えるラボ"><meta property="og:description" content="歌で覚えて、書いて確かめる。歌と無料プリント、ゲームのまとめページ"><meta property="og:type" content="website"><meta property="og:url" content="https://link.utatte-lab.com/"><meta property="og:image" content="https://link.utatte-lab.com/img/icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -34,8 +34,9 @@ h3{font-size:21px;font-weight:900;margin:30px 0 12px}
 .songs .th{display:block;border-radius:12px;overflow:hidden;border:2px solid var(--line)}
 .bt{display:flex;flex-wrap:wrap;gap:8px}
 .bt a{flex:1 1 92px;display:grid;place-items:center;min-height:44px;padding:4px 8px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
-.bt a:first-child,.big.y{background:var(--yel);color:#4a2c22;border-color:#5d3a2e}
+.bt .y,.big.y{background:var(--yel);color:#4a2c22;border-color:#5d3a2e}
 a.th:hover,.bt a:hover,.big:hover,nav a:hover{filter:brightness(.96)}
+.bt span{flex:1 1 100%;display:grid;place-items:center;min-height:36px;padding:2px 8px;border-radius:18px;border:2px dashed var(--line);font-weight:700;font-size:15px;white-space:nowrap}
 .gw{padding-bottom:0}
 .game{position:relative;display:flex;align-items:center;overflow:hidden;min-height:300px;border-radius:24px;border:3px solid #ffd43b;color:#fff;text-decoration:none;background:linear-gradient(90deg,#12143ff2 30%,#12143f66),url(img/g_sora.webp) center/cover #12143f}
 .gt{position:relative;z-index:1;padding:28px clamp(20px,4vw,48px);line-height:1.5}.gt small{display:block;font-size:17px;font-weight:700;color:#ffd43b}
@@ -82,9 +83,9 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 <h2>ルルちゃんと おぼえよう</h2><p>ひらがな・カタカナを、歌と絵と、かく練習で。</p>
 <h3>うた</h3><ul class="songs" id="ll"></ul>
 <div class="duo">
-<a class="big y" href="https://claude.ai/artifact/2QCLoVMV4DuJ6KVsjcF5Yq"><span>ルルちゃんの ゲーム<small>おさんぽ・なぞりがき・かるた など</small></span></a>
+<a class="big y" href="https://lulu.utatte-lab.com/"><span>ルルちゃんの ゲーム<small>おさんぽ・なぞりがき・かるた など</small></span></a>
 <a class="big" href="https://drive.google.com/drive/folders/1v23jw6v2pSvxJrGbo7NvlFOPinuInlqj?usp=sharing"><span>練習プリントと 五十音表<small>無料でダウンロードできます</small></span></a>
-<a class="big" href="https://www.youtube.com/playlist?list=PLdYTQLmF6UMc"><span>つづけて 見る<small>書き順の歌 ①〜⑤も 入っています</small></span></a>
+<a class="big" href="https://www.youtube.com/playlist?list=PLdYTQLmF6UMc"><span>つづけて 見る<small>YouTube の 再生リストが ひらきます</small></span></a>
 </div></div></section>
 <section class="band" id="ouchi"><div class="in">
 <h2>おうちの方へ</h2><p>まとまった時間がとれない日も、ついでの時間でできる使い方です。</p>
@@ -104,14 +105,17 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 </div></footer>
 <script>
 {
-// 歌を足すときは、ここに1行ふやす：[絵の名前, 題名, YouTube の番号, プリントの番号（Google ドライブの /d/ のうしろ。なければ ''）]
+// 歌を足すときは、ここに1行ふやす：[絵の名前, 題名, YouTube の番号, プリントの番号（Google ドライブの /d/ のうしろ。なければ ''）, 公開の日時（予約中のときだけ）]
+// 公開の日時を書くと、それまでは「12/20 夜8時から」と出て、時間がすぎたら自動で「歌を聞く」に変わる
 const S = {
- '中学 地理': [['kikou','気候帯のうた','OInJtCMjn2Q','1T7y3Wt_a01lDsoN0YouUMD-JoBOFWAVV'],['asia','アジア州のうた','U9l2WUKW2GY','1IfOIrxKufXWhsN0PCw0d_r3U0aBcp282'],['europe','ヨーロッパ州のうた','_NKJI28tJHw','1hhsnh8gkIC35f80b1y8VtPm6WnTQb9Bb'],['seisan','世界の生産のうた','q1wjyNGewoI','14Luxkvi09kQ8qPw7MqufDHQTogvHjhp2'],['yushutsu','輸出と輸入のうた','hlXxUrD2wms','1HhkP6YwMrMKd6II-ZLmcLLCMZ_aU5CvA']],
+ '中学 地理': [['kikou','気候帯のうた','OInJtCMjn2Q','1T7y3Wt_a01lDsoN0YouUMD-JoBOFWAVV'],['asia','アジア州のうた','U9l2WUKW2GY','1IfOIrxKufXWhsN0PCw0d_r3U0aBcp282'],['europe','ヨーロッパ州のうた','_NKJI28tJHw','1hhsnh8gkIC35f80b1y8VtPm6WnTQb9Bb'],['africa','アフリカ州のうた','XlK6A1_u_8k','1P64DWBhloWPKa4r3ngQkAqVGMU9tBbaY','2026-12-20T20:00'],['seisan','世界の生産のうた','q1wjyNGewoI','14Luxkvi09kQ8qPw7MqufDHQTogvHjhp2'],['yushutsu','輸出と輸入のうた','hlXxUrD2wms','1HhkP6YwMrMKd6II-ZLmcLLCMZ_aU5CvA']],
+ '中学 歴史': [['joumon','縄文・弥生・古墳のうた','lYtdiQLn5CE','1O0S6NKCRb3ENmjqrJ8Eg_N-HknxR0sam','2026-12-24T20:00'],['kamakura','鎌倉時代のうた','wNoPJWIIqUY','15jyg1MlZiEuWvXFE5fX-AO8Eo8c1fBBM','2026-12-25T20:00']],
  '中学 公民': [['kokkai','国会のうた','NO-IpK1h9ds','1EsfnLJIH-GNuRLmPqMTUb-5qGHTNeo_S'],['naikaku','内閣のうた','sLslbtPinfk','1GExs6GDESVZrQO4MNP38U2FFtA4GkcI0'],['saiban','裁判のうた','8xnYee8WXvc','1IgAr57uaMvbQngHGU0pI4I1EsWABtxlQ'],['chihou','地方自治のうた','MX-cvMHhQwk','1cZH8ewjUeuqu-2jA8wXdnfAASW7WH1CB'],['shijou','消費と市場のうた','bKMtN2OhOos','1B_PHKnPZl-XWwiknhO1HwR_mnkRUid3H'],['ginkou','銀行のうた','oy1BSoYk3RQ','1Q3RSBQCGr7cvY6h-uOzNZ3cqzDBYfEzt']],
- '高校 化学': [['alkane','アルカン覚えよう','0Gzkj52gYEY','1eyIEJXSBErVyRCJJkTpnFBax15xYY6-Q'],['kannouki','官能基タイム','2AyNFGJzcv0','1Vx5224nvbahn2QB6dmkyaWO8IJPmHaCj']]
+ '中学 理科': [['shouka','消化と呼吸のうた','2iUWuSUnLUk','1ZjBjUpjdEE5VQvFY0Qgrfbmn7f_fnse1','2026-12-19T20:00'],['ketsueki','血液と神経のうた','EANGOYfXYq8','1pJMKq0mN2lJF43FxLys2sDyiMWS1H_43','2026-12-21T20:00']],
+ '高校 化学': [['alkane','アルカン覚えよう','0Gzkj52gYEY','1eyIEJXSBErVyRCJJkTpnFBax15xYY6-Q'],['kannouki','官能基タイム','2AyNFGJzcv0','1Vx5224nvbahn2QB6dmkyaWO8IJPmHaCj'],['kenshutsu','検出反応タイム','WeaT5-X2Il4','1_AlIpQ2N4MEKOl9mODzn_O4oOe6uzf29','2026-12-23T20:00']]
 };
-const L = [['kakou1','ひらがな かこう！①（あ〜こ）','DiqkTDNH_cQ',''],['densha','ひらがな でんしゃ','uBpDMJpe4NA',''],['tenten','てんてんと まる','hVnJZwOA1LI',''],['yayuyo','ちっちゃい やゆよ','V_Q28FIA7KA',''],['kaimono','カタカナ おかいもの','EIsRA4VnmGA','']];
-const li = ([k, t, v, p]) => { const y = `https://www.youtube.com/watch?v=${v}`; return `<li><a class="th" href="${y}" tabindex="-1" aria-hidden="true"><img src="img/${k}.webp" width="560" height="315" alt="" loading="lazy"></a><div><b>${t}</b><div class="bt"><a href="${y}" aria-label="${t}の歌を聞く">歌を聞く</a>${p ? `<a href="https://drive.google.com/file/d/${p}/view" aria-label="${t}のプリント">プリント</a>` : ''}</div></div></li>`; };
+const L = [['kakou1','ひらがな かこう！①（あ〜こ）','DiqkTDNH_cQ',''],['kakou2','ひらがな かこう！②（さ〜と）','p16Ui_EX_KM',''],['kakou3','ひらがな かこう！③（な〜ほ）','KKzzjsC0_Iw',''],['kakou4','ひらがな かこう！④（ま〜よ）','ox66w2TQ64E',''],['kakou5','ひらがな かこう！⑤（ら〜ん）','9Vq3JhDPipA',''],['densha','ひらがな でんしゃ','uBpDMJpe4NA',''],['tenten','てんてんと まる','hVnJZwOA1LI',''],['yayuyo','ちっちゃい やゆよ','V_Q28FIA7KA',''],['kaimono','カタカナ おかいもの','EIsRA4VnmGA','']];
+const li = ([k, t, v, p, d]) => { const y = `https://www.youtube.com/watch?v=${v}`, wait = d && Date.now() < Date.parse(d + ':00+09:00'), im = `<img src="img/${k}.webp" width="560" height="315" alt="" loading="lazy">`; return `<li>${wait ? `<span class="th">${im}</span>` : `<a class="th" href="${y}" tabindex="-1" aria-hidden="true">${im}</a>`}<div><b>${t}</b><div class="bt">${wait ? `<span>歌は ${+d.slice(5, 7)}/${+d.slice(8, 10)} 夜8時から</span>` : `<a class="y" href="${y}" aria-label="${t}の歌を聞く">歌を聞く</a>`}${p ? `<a href="https://drive.google.com/file/d/${p}/view" aria-label="${t}のプリント">プリント</a>` : ''}</div></div></li>`; };
 document.getElementById('list').innerHTML = Object.entries(S).map(([n, a]) => `<h3>${n}</h3><ul class="songs">${a.map(li).join('')}</ul>`).join('');
 document.getElementById('ll').innerHTML = L.map(li).join('');
 }
