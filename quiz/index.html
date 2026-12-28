@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>一問一答｜うたって覚えるラボ</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<meta name="description" content="歌とプリントの内容を、1問ずつ思い出して確かめる一問一答。登録なし・無料で使えます。">
+<link rel="icon" href="../img/icon.png"><link rel="apple-touch-icon" href="../img/icon.png">
+<!-- 1曲＝ data の中の 1ファイル。アドレスの うしろに ?meiji1 のように 名前をつけて 開く。記録は 残さない -->
+<style>
+:root{color-scheme:light dark;--mint:light-dark(#c3f5ea,#123c36);--dot:light-dark(#fff,#1c5048);--ink:light-dark(#4a2c22,#f8ece4);--sub:light-dark(#76564a,#d3bdb1);--pink:light-dark(#d42264,#ff8db5);--line:light-dark(#5d3a2e,#8a6a5c);--card:light-dark(#fff,#2a2320);--soft:light-dark(#eafaf6,#1d302c);--yel:#ffd43b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:500 17px/1.65 'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif;background:radial-gradient(circle,var(--dot) 5px,transparent 5.5px) 0 0/48px 48px,radial-gradient(circle,var(--dot) 5px,transparent 5.5px) 24px 24px/48px 48px,var(--mint)}
+h1,h2,p{margin:0}a{color:inherit}
+button,.a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+rt{font-size:.48em;font-weight:700;letter-spacing:-.02em}
+.j{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
+#app{max-width:560px;min-height:100dvh;margin:auto;padding:14px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px}
+.box{background:var(--card);border:2.5px solid var(--line);border-radius:22px;padding:20px}
+/* はじめ */
+.top{display:grid;gap:12px}.top img{width:100%;height:auto;display:block;border-radius:12px;border:2px solid var(--line)}
+.top small{font-weight:700;color:var(--sub);font-size:15px}
+h1{font-size:27px;font-weight:900;line-height:1.3}
+.how{color:var(--sub);font-size:16px}
+.set{display:grid;gap:10px}
+.set button{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;text-align:left;width:100%;min-height:68px;padding:9px 20px;border-radius:22px;border:2.5px solid var(--line);background:var(--card)}
+.set b{font-weight:900;font-size:19px;line-height:1.35}.set small{font-size:14px;color:var(--sub);grid-row:2}
+.set i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:900;color:var(--pink);font-size:18px;white-space:nowrap}
+.back{align-self:center;display:grid;place-items:center;min-height:44px;font-weight:700;font-size:16px;text-underline-offset:4px}
+/* 問題 */
+.bar{display:flex;align-items:center;gap:12px}
+.bar button{border:0;background:none;min-height:44px;padding:0 4px;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar span{margin-left:auto;font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.pg{height:12px;border-radius:6px;background:var(--card);border:2px solid var(--line);overflow:hidden}.pg div{height:100%;background:var(--pink);transition:width .25s}
+.card{flex:1;display:flex;flex-direction:column}
+.tag{align-self:flex-start;font-weight:900;font-size:14px;line-height:1;padding:7px 12px;border-radius:14px;background:var(--yel);color:#4a2c22;margin-bottom:10px}
+.q{font-size:23px;font-weight:700;line-height:1.6}
+.an{margin-top:16px;padding-top:16px;border-top:2.5px dashed var(--line);outline:none}
+.yo{font-size:15px;font-weight:700;color:var(--sub);line-height:1.4}
+.ko{font-size:32px;font-weight:900;color:var(--pink);line-height:1.35}.ko.w{font-size:25px;line-height:1.45}
+.ex{margin-top:10px;font-size:17px}
+.wait{margin:auto;color:var(--sub);font-weight:700;font-size:16px;padding:16px 0}
+.ft{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bg,.a{display:grid;place-items:center;text-align:center;min-height:62px;padding:8px 14px;border-radius:31px;border:2.5px solid var(--line);background:var(--card);font-weight:900;font-size:20px;text-decoration:none;line-height:1.3}
+.bg.y{background:var(--yel);color:#4a2c22}.w2{grid-column:1/-1}
+.a{font-size:17px;min-height:56px}.a.off{border-style:dashed;font-weight:700;cursor:default}
+/* おわり */
+.end{display:grid;gap:10px}.end h1{color:var(--pink)}
+.end ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.end li{padding:10px 14px;border-radius:14px;background:var(--soft)}.end li b{display:block;font-weight:900;font-size:19px;line-height:1.4}.end li span{font-size:15px;color:var(--sub);display:block;line-height:1.5}
+@media(max-height:620px){.q{font-size:21px;line-height:1.5}.box{padding:16px}.ko{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.pg div{transition:none}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const app = document.getElementById('app'), $ = s => app.querySelector(s);
+const w = t => t.replace(/([一-龠々]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>').replace(/\|/g, '<wbr>'), plain = t => t.replace(/《[^》]+》|\|/g, '');
+const key = (location.search.slice(1).match(/^[a-z0-9_]+/) || ['meiji1'])[0];
+let D, S, back = [], at = 0;
+
+const s = document.createElement('script');
+s.src = `data/${key}.js`;
+s.onload = () => { D = window.ICHIMON; document.title = `${D.title} 一問一答｜うたって覚えるラボ`; home(); };
+s.onerror = () => { app.innerHTML = '<div class="box">この歌の一問一答は、まだありません。</div>'; };
+document.head.append(s);
+
+function home() {
+  back = []; S = null;
+  const all = D.sets.reduce((n, a) => n + a.q.length, 0);
+  app.innerHTML = `<div class="box top"><img src="img/${key}.webp" width="560" height="315" alt=""><div><small>${D.kyoka}</small><h1 class="j">${D.title}<br>一問一答</h1></div>
+    <p class="how j">${w('こたえを|声に出すか、|頭の中で|言ってから、|こたえを見よう。|「まだ」⁠の|問題だけ、|もう一度出るよ。')}</p></div>
+    <div class="set">${D.sets.map((a, i) => `<button data-i="${i}"><b class="j">${w(a.name)}</b><small>${a.sub}</small><i>${a.q.length}問</i></button>`).join('')}
+    <button data-i="-1"><b>ぜんぶ</b><small>はじめから 通しで</small><i>${all}問</i></button></div>
+    <a class="back" href="../">歌とプリントの まとめページへ</a>`;
+  app.querySelectorAll('.set button').forEach(b => b.onclick = () => start(+b.dataset.i));
+  scrollTo(0, 0);
+}
+function start(i) {
+  const qs = i < 0 ? D.sets.flatMap(a => a.q) : D.sets[i].q;
+  back = []; S = { set: i, qs, list: qs.map((_, n) => n), pos: 0, round: 1, mada: [], first: [], open: false };
+  show();
+}
+function show() {
+  const q = S.qs[S.list[S.pos]], n = S.list.length;
+  app.innerHTML = `<div class="bar"><button id="h">やめる</button><button id="b" ${back.length ? '' : 'disabled'}>1つもどる</button><span>${S.round > 1 ? 'もう一度　' : ''}${S.pos + 1} / ${n}</span></div>
+    <div class="pg" role="progressbar" aria-label="すすみぐあい" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${S.pos}"><div style="width:${S.pos / n * 100}%"></div></div>
+    <div class="box card">${q[4] ? '<div class="tag">文で こたえよう</div>' : ''}<p class="q j">${w(q[0])}</p>
+    ${S.open ? `<div class="an" tabindex="-1">${q[2] ? `<div class="yo j">${q[2]}</div>` : ''}<div class="ko j${plain(q[1]).length > 8 ? ' w' : ''}">${w(q[1])}</div><p class="ex j">${w(q[3])}</p></div>` : ''}</div>
+    <div class="ft">${S.open ? '<button class="bg" id="n">まだ</button><button class="bg y" id="y">言えた</button>' : '<button class="bg y w2" id="o">こたえを見る</button>'}</div>`;
+  $('#h').onclick = home;
+  $('#b').onclick = () => { S = back.pop(); show(); };
+  if (S.open) { $('#n').onclick = () => mark(false); $('#y').onclick = () => mark(true); $('.an').focus({ preventScroll: true }); }
+  else { $('#o').onclick = () => { S = { ...S, open: true }; at = Date.now(); show(); }; $('#o').focus({ preventScroll: true }); scrollTo(0, 0); }
+}
+function mark(ok) {
+  if (Date.now() - at < 350) return;   // 続けて2回おしてしまったときに、答えを見ないまま進まないように
+  back.push(S);
+  const id = S.list[S.pos], mada = ok ? S.mada : [...S.mada, id];
+  S = { ...S, mada, first: S.round === 1 && !ok ? [...S.first, id] : S.first, pos: S.pos + 1, open: false };
+  if (S.pos < S.list.length) return show();
+  if (S.mada.length) between(); else end();
+}
+function between() {
+  const n = S.mada.length;
+  app.innerHTML = `<div class="box end"><h1>あと ${n}問！</h1><p class="j">${w('「まだ」⁠だった|問題だけ、|もう一度|やってみよう。')}</p></div>
+    <div class="ft"><button class="bg y w2" id="g">つづける</button><button class="bg w2" id="e">今日は ここまで</button></div>`;
+  $('#g').onclick = () => { S = { ...S, list: S.mada, mada: [], pos: 0, round: S.round + 1 }; show(); };
+  $('#e').onclick = end;
+  scrollTo(0, 0);
+}
+function end() {
+  const n = S.qs.length, left = S.mada, li = S.first;
+  const wait = D.from && Date.now() < Date.parse(D.from + ':00+09:00'), d = D.from && new Date(D.from + ':00+09:00');
+  app.innerHTML = `<div class="box end"><h1>${left.length ? 'おつかれさま！' : 'ぜんぶ 言えた！'}</h1>
+    <p>1回めで 言えたのは、${n}問の うち <b>${n - li.length}問</b></p>
+    ${li.length ? `<p class="j">${w('1回めで|「まだ」⁠だった|問題。|プリントに|書いて|確かめよう。')}</p><ul>${li.map(i => { const q = S.qs[i]; return `<li><b class="j">${w(q[1])}</b><span class="j">${w(q[0])}</span></li>`; }).join('')}</ul>` : `<p class="j">${w('つぎは、|プリントに|書けるか|確かめよう。')}</p>`}</div>
+    <div class="ft"><a class="a w2 bg y" href="https://drive.google.com/file/d/${D.print}/view?usp=sharing">プリントで 書いて確かめる</a>
+    ${wait ? `<span class="a w2 off">歌は ${d.getMonth() + 1}/${d.getDate()} 夜${d.getHours() - 12}時から</span>` : `<a class="a w2" href="https://www.youtube.com/watch?v=${D.yt}">歌を 聞く</a>`}
+    <button class="a" id="r">もう1回</button><button class="a" id="t">ほかを えらぶ</button></div>`;
+  $('#r').onclick = () => start(S.set); $('#t').onclick = home;
+  scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
