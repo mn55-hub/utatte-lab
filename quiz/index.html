@@ -61,7 +61,7 @@ h1{font-size:27px;font-weight:900;line-height:1.3}
 <main id="app"></main>
 <script>
 const app = document.getElementById('app'), $ = s => app.querySelector(s);
-const w = t => t.replace(/([一-龠々]+)《([^》]+)》/g, '<ruby>$1<rt>$2</rt></ruby>').replace(/\|/g, '<wbr>'), plain = t => t.replace(/《[^》]+》|\|/g, '');
+const w = t => t.replace(/([一-龠々]+)《([^》]+)》/g, '\u2060<ruby>$1<rt>$2</rt></ruby>\u2060').replace(/＝/g, '\u2060＝\u2060').replace(/\u2060?\|\u2060?/g, '<wbr>'), plain = t => t.replace(/《[^》]+》|\|/g, '');
 const key = (location.search.slice(1).match(/^[a-z0-9_]+/) || ['meiji1'])[0];
 let D, S, back = [], at = 0;
 
@@ -122,7 +122,7 @@ function end() {
     <p>1回めで 言えたのは、${n}問の うち <b>${n - li.length}問</b></p>
     ${li.length ? `<p class="j">${w('1回めで|「まだ」⁠だった|問題。|プリントに|書いて|確かめよう。')}</p><ul>${li.map(i => { const q = S.qs[i]; return `<li><b class="j">${w(q[1])}</b><span class="j">${w(q[0])}</span></li>`; }).join('')}</ul>` : `<p class="j">${w('つぎは、|プリントに|書けるか|確かめよう。')}</p>`}</div>
     <div class="ft"><a class="a w2 bg y" href="https://drive.google.com/file/d/${D.print}/view?usp=sharing">プリントで 書いて確かめる</a>
-    ${wait ? `<span class="a w2 off">歌は ${d.getMonth() + 1}/${d.getDate()} 夜${d.getHours() - 12}時から</span>` : `<a class="a w2" href="https://www.youtube.com/watch?v=${D.yt}">歌を 聞く</a>`}
+    ${wait ? `<span class="a w2 off">歌は ${d.getMonth() + 1}/${d.getDate()} 夜${d.getHours() - 12}時から</span>` : D.yt ? `<a class="a w2" href="https://www.youtube.com/watch?v=${D.yt}">歌を 聞く</a>` : '<span class="a w2 off">歌の 動画は 準備中</span>'}
     <button class="a" id="r">もう1回</button><button class="a" id="t">ほかを えらぶ</button></div>`;
   $('#r').onclick = () => start(S.set); $('#t').onclick = home;
   scrollTo(0, 0);
