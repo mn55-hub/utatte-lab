@@ -37,6 +37,17 @@ h3{font-size:21px;font-weight:900;margin:30px 0 12px}
 .bt .y,.big.y{background:var(--yel);color:#4a2c22;border-color:#5d3a2e}
 a.th:hover,.bt a:hover,.big:hover,nav a:hover{filter:brightness(.96)}
 .bt span{flex:1 1 100%;display:grid;place-items:center;min-height:36px;padding:2px 8px;border-radius:18px;border:2px dashed var(--line);font-weight:700;font-size:15px;white-space:nowrap}
+.fold{margin-top:12px}
+.fold summary{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 16px;border-radius:20px;border:2.5px solid var(--line);background:var(--card);cursor:pointer;list-style:none;font-weight:900;font-size:19px;line-height:1.3}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary img{width:72px;border-radius:8px;border:1.5px solid var(--line);flex:none}
+.fold summary small{margin-left:auto;font-size:14px;font-weight:700;color:var(--sub);white-space:nowrap}
+.fold summary::after{content:'';width:10px;height:10px;border:solid var(--pink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-3px,-3px);flex:none}
+.fold[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.fold[open] summary{border-color:var(--pink)}
+.fold summary:hover{filter:brightness(.96)}
+.fold .songs{margin:18px 0 30px}
+.songs b span,.fold summary span{display:inline-block}
 .gw{padding-bottom:0}
 .game{position:relative;display:flex;align-items:center;overflow:hidden;min-height:300px;border-radius:24px;border:3px solid #ffd43b;color:#fff;text-decoration:none;background:linear-gradient(90deg,#12143ff2 30%,#12143f66),url(img/g_sora.webp) center/cover #12143f}
 .gt{position:relative;z-index:1;padding:28px clamp(20px,4vw,48px);line-height:1.5}.gt small{display:block;font-size:17px;font-weight:700;color:#ffd43b}
@@ -67,7 +78,9 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 .songs{grid-template-columns:minmax(0,1fr);gap:16px}.songs li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:12px;align-items:center}
 .songs b{margin:0 0 6px;font-size:16px}.bt{gap:6px}.bt a{flex-basis:70px;font-size:14px;padding:4px}
 .lg{grid-template-columns:minmax(0,1fr);gap:16px}.lg .game{min-height:0}.lg .gt{padding:16px 18px 18px}.lg .gt strong{font-size:30px}.lg .gp{right:8px}.lg .gp img{width:88px}.hara{background-image:linear-gradient(90deg,#ffffffe6 50%,#fff9 80%,#fff3),url(img/g_hara.webp)}.cake{background-image:linear-gradient(90deg,#fffaf4e6 50%,#fffaf499 80%,#fffaf433),url(img/g_omise.webp)}.resto{background-image:linear-gradient(90deg,#fffaf4e6 50%,#fffaf499 80%,#fffaf433),url(img/g_resto.webp)}.lg .eigo{background:linear-gradient(90deg,#fffbe0 45%,#ffe680)}.lg .eigo strong{font-size:26px}
+.fold summary{gap:10px;font-size:18px}.fold summary img{width:60px}
 .duo,.steps{grid-template-columns:minmax(0,1fr)}.steps{gap:16px}}
+@media(max-width:374px){.songs b{font-size:15px}.fold summary{font-size:16px}.fold summary img{width:56px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -83,7 +96,7 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 <span class="gp"><img src="img/g_tabi.webp" width="332" height="360" alt=""><img src="img/g_inu.webp" width="318" height="300" alt=""></span>
 </a></div>
 <section class="band" id="chuko"><div class="in">
-<h2>中学生・高校生</h2><p>歌を聞いたら、無料のプリントで確かめよう。こたえつきです。</p>
+<h2>中学生・高校生</h2><p>教科をおすと、歌がひらきます。歌を聞いたら、無料のプリントで確かめよう。こたえつきです。</p>
 <div id="list"></div>
 </div></section>
 <section class="band lulu" id="lulu"><div class="in">
@@ -94,12 +107,11 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 <a class="game eigo" href="https://lulu.utatte-lab.com/abc/"><span class="gt"><small>はじめての 英語の ゲーム</small><strong>ルルちゃんの<br>えいご</strong><span>おみせやさん や きせかえも。<br>登録なし・無料で遊べます</span><b>ゲームを はじめる</b></span><span class="gp"><img src="img/g_eigo.webp" width="300" height="443" alt=""><img src="img/g_eigo_inu.webp" width="352" height="360" alt=""><img src="img/g_eigo_usa.webp" width="245" height="420" alt=""></span></a>
 <a class="game resto" href="https://lulu.utatte-lab.com/restaurant/"><span class="gt"><small>おぼえる ゲーム</small><strong>レストラン</strong><span>ちゅうもんを おぼえよう。<br>登録なし・無料で遊べます</span><b>ゲームを はじめる</b></span><span class="gp"><img src="img/g_resto_lulu.webp" width="330" height="480" alt=""></span></a>
 </div>
-<h3>うた</h3><ul class="songs" id="ll"></ul>
+<h3>うた</h3><div id="ll"></div>
 <div class="duo">
 <a class="big" href="https://drive.google.com/drive/folders/1v23jw6v2pSvxJrGbo7NvlFOPinuInlqj?usp=sharing"><span>練習プリントと 五十音表・ABC表<small>無料でダウンロードできます</small></span></a>
-<a class="big" href="https://www.youtube.com/playlist?list=PLdYTQLmF6UMc"><span>つづけて 見る<small>YouTube の 再生リストが ひらきます</small></span></a>
-</div>
-<h3>くくの うた（かけざん 九九）</h3><ul class="songs" id="lk"></ul></div></section>
+<a class="big" href="https://www.youtube.com/playlist?list=PLdYTQLmF6UMc"><span>つづけて 見る<small>ひらがな・カタカナ・えいごの うた（YouTube）</small></span></a>
+</div></div></section>
 <section class="band" id="ouchi"><div class="in">
 <h2>おうちの方へ</h2><p>まとまった時間がとれない日も、ついでの時間でできる使い方です。</p>
 <div class="steps">
@@ -118,6 +130,7 @@ header .in{grid-template-columns:minmax(0,1fr);gap:16px;text-align:center}header
 </div></footer>
 <script>
 {
+// 教科（まとまり）ごとに たたんで あり、バーを おすと 歌が ひらく。バーの 絵は 1曲めの 絵。ひらいた バーは、もどって きたときも ひらいた まま（sessionStorage）
 // 歌を足すときは、ここに1行ふやす：[絵の名前, 題名, YouTube の番号, プリントの番号（Google ドライブの /d/ のうしろ。なければ ''）, 公開の日時（予約中のときだけ）]
 // 歌がまだでプリントだけのときは、YouTube の番号を '' にする（「歌は 準備中」と出る。絵は プリントの絵をつくる.py で作る）
 // 公開の日時を書くと、それまでは「12/20 夜8時から」と出て、時間がすぎたら自動で「歌を聞く」に変わる
@@ -128,15 +141,26 @@ const S = {
  '中学 理科': [['shouka','消化と呼吸のうた','2iUWuSUnLUk','1ZjBjUpjdEE5VQvFY0Qgrfbmn7f_fnse1','2026-12-19T20:00'],['ketsueki','血液と神経のうた','EANGOYfXYq8','1pJMKq0mN2lJF43FxLys2sDyiMWS1H_43','2026-12-21T20:00']],
  '高校 化学': [['alkane','アルカン覚えよう','0Gzkj52gYEY','1eyIEJXSBErVyRCJJkTpnFBax15xYY6-Q'],['kannouki','官能基タイム','2AyNFGJzcv0','1Vx5224nvbahn2QB6dmkyaWO8IJPmHaCj'],['kenshutsu','検出反応タイム','WeaT5-X2Il4','1_AlIpQ2N4MEKOl9mODzn_O4oOe6uzf29','2026-12-23T20:00'],['halogen','ハロゲンタイム','LTHrDjjZqes','1nu9GCn3Q1HJOW88_Fs2mZRSblL8VnqoC','2026-12-28T10:00'],['enshoku','炎色反応タイム','Sj2q0TRxACk','1A_JO8mCSsIuIku-RwW7okS15U5IwgTnJ','2027-01-07T20:00']]
 };
-const L = [['kakou1','ひらがな かこう！①（あ〜こ）','DiqkTDNH_cQ',''],['kakou2','ひらがな かこう！②（さ〜と）','p16Ui_EX_KM',''],['kakou3','ひらがな かこう！③（な〜ほ）','KKzzjsC0_Iw',''],['kakou4','ひらがな かこう！④（ま〜よ）','ox66w2TQ64E',''],['kakou5','ひらがな かこう！⑤（ら〜ん）','9Vq3JhDPipA',''],['densha','ひらがな でんしゃ','uBpDMJpe4NA',''],['tenten','てんてんと まる','hVnJZwOA1LI',''],['yayuyo','ちっちゃい やゆよ','V_Q28FIA7KA',''],['kaimono','カタカナ おかいもの','EIsRA4VnmGA',''],['abc','ABC（はじめての え\u2060い\u2060ご\u2060）','viFTLbxYl6I','','2026-12-26T10:00'],['okigae','おきがえ「Dress Up!」（\u2060え\u2060い\u2060ご\u2060）','ihfbRJNn_AU','','2026-12-29T10:00'],['karada','からだ「Touch and Say!」（\u2060え\u2060い\u2060ご\u2060）','EqIUpMgjx3o','','2027-01-02T17:00'],['kazuiro','かずと いろ「Count to Ten!」（\u2060え\u2060い\u2060ご\u2060）','wz8-LfUOHrw','','2027-01-04T17:00']];
-// くくの うた（1〜9のだん）
-const K = [['kuku1','1のだん','bJNPyID-SJM','','2026-12-31T17:00'],['kuku2','2のだん','bXJ8jKXviJo','','2026-12-31T17:00'],['kuku3','3のだん','HAbOcp_NLM0','','2026-12-31T17:00'],['kuku4','4のだん','5NHRIrO_ITY','','2026-12-31T17:00'],['kuku5','5のだん','CiQM0k_dmhA','','2026-12-31T17:00'],['kuku6','6のだん','Z46pO1uohzE','','2026-12-31T17:00'],['kuku7','7のだん','wHcP-i0xzAQ','','2026-12-31T17:00'],['kuku8','8のだん','o6ldq_sTWH4','','2026-12-31T17:00'],['kuku9','9のだん','PrMjyakxDVk','','2026-12-31T17:00']];
+const L = {
+ 'ひらがな・カタカナ': [['kakou1','ひらがな かこう！①（あ〜こ）','DiqkTDNH_cQ',''],['kakou2','ひらがな かこう！②（さ〜と）','p16Ui_EX_KM',''],['kakou3','ひらがな かこう！③（な〜ほ）','KKzzjsC0_Iw',''],['kakou4','ひらがな かこう！④（ま〜よ）','ox66w2TQ64E',''],['kakou5','ひらがな かこう！⑤（ら〜ん）','9Vq3JhDPipA',''],['densha','ひらがな でんしゃ','uBpDMJpe4NA',''],['tenten','てんてんと まる','hVnJZwOA1LI',''],['yayuyo','ちっちゃい やゆよ','V_Q28FIA7KA',''],['kaimono','カタカナ おかいもの','EIsRA4VnmGA','']],
+ 'えいご': [['abc','ABC','viFTLbxYl6I','','2026-12-26T10:00'],['okigae','おきがえ「Dress Up!」','ihfbRJNn_AU','','2026-12-29T10:00'],['karada','からだ「Touch and Say!」','EqIUpMgjx3o','','2027-01-02T17:00'],['kazuiro','かずと いろ「Count to Ten!」','wz8-LfUOHrw','','2027-01-04T17:00']],
+ // くくの うた（1〜9のだん）
+ 'くく（九九）': [['kuku1','1のだん','bJNPyID-SJM','','2026-12-31T17:00'],['kuku2','2のだん','bXJ8jKXviJo','','2026-12-31T17:00'],['kuku3','3のだん','HAbOcp_NLM0','','2026-12-31T17:00'],['kuku4','4のだん','5NHRIrO_ITY','','2026-12-31T17:00'],['kuku5','5のだん','CiQM0k_dmhA','','2026-12-31T17:00'],['kuku6','6のだん','Z46pO1uohzE','','2026-12-31T17:00'],['kuku7','7のだん','wHcP-i0xzAQ','','2026-12-31T17:00'],['kuku8','8のだん','o6ldq_sTWH4','','2026-12-31T17:00'],['kuku9','9のだん','PrMjyakxDVk','','2026-12-31T17:00']]
+};
 // 一問一答がある歌（絵の名前）。もとは 動画の道具\一問一答、公開の場所は quiz フォルダ
 const Q = ['joumon', 'asuka', 'heian', 'kamakura', 'muromachi', 'azuchi', 'edo1', 'edo2', 'edo3', 'meiji1', 'meiji2', 'p_taisho', 'p_showa1', 'p_showa2', 'bunka', 'sekai', 'kokkai', 'naikaku', 'saiban', 'chihou', 'shijou', 'ginkou', 'kikou', 'asia', 'europe', 'africa', 'p_kitaame', 'p_minamiame', 'p_oceania', 'seisan', 'yushutsu', 'p_sangyou', 'p_kyushu', 'p_chushi', 'p_kinki', 'shouka', 'ketsueki'];
-const li = ([k, t, v, p, d]) => { const y = `https://www.youtube.com/watch?v=${v}`, wait = d && Date.now() < Date.parse(d + ':00+09:00'), im = `<img src="img/${k}.webp" width="560" height="315" alt="" loading="lazy">`; return `<li>${wait ? `<span class="th">${im}</span>` : `<a class="th" href="${v ? y : `https://drive.google.com/file/d/${p}/view`}" tabindex="-1" aria-hidden="true">${im}</a>`}<div><b>${t}</b><div class="bt">${wait ? `<span>歌は ${+d.slice(5, 7)}/${+d.slice(8, 10)} ${+d.slice(11, 13) < 12 ? '朝' + +d.slice(11, 13) : (d.slice(11, 13) < 18 ? '夕方' : '夜') + (d.slice(11, 13) - 12)}時から</span>` : !v ? `<span>歌は 準備中</span>` : `<a class="y" href="${y}" aria-label="${t}の歌を聞く">歌を聞く</a>`}${p ? `<a href="https://drive.google.com/file/d/${p}/view" aria-label="${t}のプリント">プリント</a>` : ''}${Q.includes(k) ? `<a href="quiz/?${k}" aria-label="${t}の一問一答">一問一答</a>` : ''}</div></div></li>`; };
-document.getElementById('list').innerHTML = Object.entries(S).map(([n, a]) => `<h3>${n}</h3><ul class="songs">${a.map(li).join('')}</ul>`).join('');
-document.getElementById('ll').innerHTML = L.map(li).join('');
-document.getElementById('lk').innerHTML = K.map(li).join('');
+// 題名が 行の とちゅうで 切れるときは、空白・「・」・かぎかっこ の ところで 切る（1文字だけ 残さない）
+const tt = s => s.replace(/「[^」]*」|[^ ・「]+・?/g, m => `<span>${m}</span>`);
+const li = ([k, t, v, p, d]) => { const y = `https://www.youtube.com/watch?v=${v}`, wait = d && Date.now() < Date.parse(d + ':00+09:00'), im = `<img src="img/${k}.webp" width="560" height="315" alt="" loading="lazy">`; return `<li>${wait ? `<span class="th">${im}</span>` : `<a class="th" href="${v ? y : `https://drive.google.com/file/d/${p}/view`}" tabindex="-1" aria-hidden="true">${im}</a>`}<div><b>${tt(t)}</b><div class="bt">${wait ? `<span>歌は ${+d.slice(5, 7)}/${+d.slice(8, 10)} ${+d.slice(11, 13) < 12 ? '朝' + +d.slice(11, 13) : (d.slice(11, 13) < 18 ? '夕方' : '夜') + (d.slice(11, 13) - 12)}時から</span>` : !v ? `<span>歌は 準備中</span>` : `<a class="y" href="${y}" aria-label="${t}の歌を聞く">歌を聞く</a>`}${p ? `<a href="https://drive.google.com/file/d/${p}/view" aria-label="${t}のプリント">プリント</a>` : ''}${Q.includes(k) ? `<a href="quiz/?${k}" aria-label="${t}の一問一答">一問一答</a>` : ''}</div></div></li>`; };
+// バーの id（#rekishi などを 住所の おしりに つけると、その 教科が ひらく）
+const ID = { '中学 地理': 'chiri', '中学 歴史': 'rekishi', '中学 公民': 'koumin', '中学 理科': 'rika', '高校 化学': 'kagaku', 'ひらがな・カタカナ': 'kana', 'えいご': 'eigo', 'くく（九九）': 'kuku' };
+const fold = ([n, a]) => `<details class="fold" id="${ID[n]}"><summary><img src="img/${a[0][0]}.webp" width="560" height="315" alt=""><span>${tt(n)}</span><small>${a.length}曲</small></summary><ul class="songs">${a.map(li).join('')}</ul></details>`;
+document.getElementById('list').innerHTML = Object.entries(S).map(fold).join('');
+document.getElementById('ll').innerHTML = Object.entries(L).map(fold).join('');
+const F = [...document.querySelectorAll('.fold')], byHash = () => { const e = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e && e.matches('.fold')) { e.open = true; e.scrollIntoView(); } };
+try { (sessionStorage.getItem('fold') || '').split(',').forEach(i => { const e = document.getElementById(i); if (e && e.matches('.fold')) e.open = true; }); } catch (e) {}
+F.forEach(d => d.addEventListener('toggle', () => { try { sessionStorage.setItem('fold', F.filter(x => x.open).map(x => x.id).join(',')); } catch (e) {} }));
+byHash(); addEventListener('hashchange', byHash);
 }
 </script>
 </body>
